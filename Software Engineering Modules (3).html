@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software Engineering Modules</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: clear working curriculum board for the Instant+ team
+   IDEA: a course syllabus binder with priority tabs
+   PICTURE: the module list itself, priority group first
+   COLOUR and TYPE: INSTANT royal blue + orange accent, Alexandria
+   LAYOUT: blue header band with stats, sticky filters, module cards */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1024);--card:light-dark(#fff,#141b38);--ink:light-dark(#0d1433,#eef1ff);--mute:light-dark(#5b6585,#a3acd0);--line:light-dark(#e2e6f2,#263061);--blue:#1f3fd6;--blue2:#14299a;--orange:#ff7a1a;--soft:light-dark(#eaeefe,#1c2550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Alexandria,Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff}
+.brand{font-weight:800;letter-spacing:.5px;font-size:15px;opacity:.9}
+.brand b{color:var(--orange)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0 8px;text-wrap:balance}
+.sub{margin:0;opacity:.85;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px}
+.stat strong{display:block;font-size:clamp(24px,3.4vw,34px);line-height:1.1}
+.stat span{font-size:13px;opacity:.85}
+.stat.hot{background:var(--orange);border-color:var(--orange)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:12px}
+.tabs button,.tool{font:inherit;font-size:14px;border:0;border-radius:9px;padding:9px 14px;min-height:40px;cursor:pointer;background:transparent;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.search{flex:1 1 220px;font:inherit;font-size:16px;padding:9px 14px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tool{background:var(--card);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.group{margin:28px 0 10px;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.group small{font-size:14px;color:var(--mute);font-weight:500}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.dot.n{background:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.p{border-color:color-mix(in srgb,var(--orange) 55%,var(--line))}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px}
+summary::-webkit-details-marker{display:none}
+.num{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--soft);color:var(--blue)}
+.p .num{background:var(--orange);color:#fff}
+.t{direction:ltr;text-align:left;font-family:Inter,Alexandria,sans-serif;font-weight:600;font-size:16px;line-height:1.3}
+.meta{font-size:13px;color:var(--mute);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--orange);color:#fff;font-weight:600}
+.tag.n{background:var(--soft);color:var(--blue)}
+.chev{transition:transform .2s;color:var(--mute)}
+details[open] .chev{transform:rotate(180deg)}
+.prog{height:4px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--orange);transition:width .3s}
+ol{margin:0;padding:6px 16px 14px;list-style:none;counter-reset:l;direction:ltr}
+li{counter-increment:l;display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-family:Inter,Alexandria,sans-serif;font-size:14.5px}
+li:first-child{border-top:0}
+li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1}
+li label::before{content:counter(l,decimal-leading-zero);color:var(--mute);font-size:12px;padding-top:2px;min-width:20px}
+li input{width:18px;height:18px;accent-color:var(--orange);margin:1px 0 0;flex:none}
+li.done span{font-weight:600;color:var(--ink)}li.done{background:color-mix(in srgb,var(--orange) 10%,transparent);margin:0 -16px;padding-inline:16px}
+.mk{width:20px;height:20px;accent-color:var(--orange);margin:0}
+body.so li:not(.done){display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none}.toast.s{opacity:1}
+mark{background:color-mix(in srgb,var(--orange) 35%,transparent);color:inherit;border-radius:3px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 16px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.tabs{width:100%}.tabs button{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">INSTANT <b>+</b></div>
+  <h1>محتوى موديولز دبلومة Software Engineering</h1>
+  <p class="sub">كل موديولز الدبلومة (41 موديول · 423 درس) بكل الدروس. علّم على الدروس اللي هتتشرح في الدبلومة.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <div class="tabs" role="group" aria-label="فلتر">
+    <button data-f="all" aria-pressed="true">الكل</button>
+    <button data-f="p" aria-pressed="false">الأولوية</button>
+    <button data-f="n" aria-pressed="false">العادي</button>
+  </div>
+  <input class="search" id="q" type="search" placeholder="دوّر على موديول أو درس…">
+  <button class="tool" id="so">المختار بس</button>
+  <button class="tool" id="cp">انسخ المختار</button>
+  <button class="tool" id="csv">نزّل CSV</button>
+  <button class="tool" id="clr">امسح الاختيار</button>
+  <button class="tool" id="tog">افتح الكل</button>
+</div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap" id="list"></div></main>
+<div class="toast" id="toast"></div>
+<footer>Instant+ · Software Engineering Diploma</footer>
+
+<script>
+{
+const PRI=[1,2,3,4,5,6,7,14,15,16,18,19,21,23,24,25,29,36,39];
+const M=[
+[1, "Course Introduction & Engineering Mindset", ["Course Introduction & Diploma Roadmap", "What Software Engineers Actually Do", "How Computers Work: CPU, Memory & Storage", "Number Systems: Binary, Hex & Bitwise Thinking", "How Code Runs: Compilers, Interpreters & Linkers", "Setting Up Your Development Environment (VS Code, CLion, GCC, Clang)"]],
+[2, "C++ Fundamentals", ["Your First C++ Program & Program Structure", "Variables, Data Types & Type Sizes", "Type Conversion, Casting & auto", "Operators & Operator Precedence", "Input / Output Streams & Formatting", "Conditions: if, else & switch", "Loops: for, while, do-while & Range-Based for", "break, continue & Nested Loops", "Constants, constexpr & Enumerations", "Namespaces & Scope", "Debugging Your First Programs", "C++ Fundamentals Lab"]],
+[3, "C++ Functions & Program Organization", ["Functions: Declaration, Definition & Calling", "Parameters: Pass by Value, Reference & Pointer", "Default Arguments & Function Overloading", "Recursion & the Call Stack", "Inline Functions & Lambdas", "Header Files, Source Files & Separate Compilation", "The Preprocessor: Macros & Include Guards", "Functions Lab: Building a Calculator Library"]],
+[4, "C++ Arrays, Strings & Memory", ["Static Arrays & Multi-Dimensional Arrays", "C-Style Strings vs std::string", "String Manipulation & std::string_view", "Stack vs Heap Memory", "Pointers & Pointer Arithmetic", "References vs Pointers", "Dynamic Memory: new, delete & Memory Leaks", "Dangling Pointers & Undefined Behavior", "Smart Pointers: unique_ptr, shared_ptr & weak_ptr", "RAII & Resource Management", "Memory Debugging with Valgrind & AddressSanitizer", "Memory Lab: Building a Dynamic Array from Scratch"]],
+[5, "Object-Oriented Programming in C++", ["Classes & Objects", "Access Modifiers & Encapsulation", "Constructors, Initializer Lists & Destructors", "Copy Constructor & Copy Assignment", "The Rule of Three / Five / Zero", "static Members & friend Functions", "Inheritance & Types of Inheritance", "Polymorphism & Virtual Functions", "How vtables Work Under the Hood", "Abstract Classes & Interfaces", "Multiple Inheritance & the Diamond Problem", "Operator Overloading", "OOP Project: Bank Management System"]],
+[6, "Modern & Advanced C++", ["Move Semantics & Rvalue References", "Perfect Forwarding & std::move", "Templates: Function & Class Templates", "Template Specialization & Variadic Templates", "Concepts & Constraints (C++20)", "Exception Handling & Exception Safety", "std::optional, std::variant & std::any", "Structured Bindings & Modern Syntax", "Ranges & Views (C++20)", "Compile-Time Programming with constexpr", "Coroutines (C++20)", "Modules (C++20)", "What's New in C++23", "Advanced C++ Lab"]],
+[7, "The C++ Standard Library (STL)", ["STL Overview: Containers, Iterators & Algorithms", "Sequence Containers: vector, deque, list & array", "Associative Containers: set, map, multiset & multimap", "Unordered Containers: unordered_map & unordered_set", "Container Adapters: stack, queue & priority_queue", "Iterators & Iterator Categories", "STL Algorithms: sort, find, transform & accumulate", "Custom Comparators & Function Objects", "Choosing the Right Container", "STL Lab: Solving Problems with the STL"]],
+[8, "Concurrency in C++", ["Threads with std::thread", "Race Conditions & Data Races", "Mutexes, Locks & lock_guard", "Condition Variables", "Atomics & the Memory Model", "std::async, Futures & Promises", "Thread Pools", "Concurrency Lab: Parallel File Processor"]],
+[9, "Programming Paradigms", ["What Is a Programming Paradigm & Why It Matters", "Imperative & Procedural Programming", "Structured Programming", "Object-Oriented Programming as a Paradigm", "Functional Programming Paradigm", "Declarative vs Imperative Programming", "Generic Programming", "Data-Oriented Programming", "Event-Driven Programming", "Reactive Programming", "Concurrent, Parallel & Actor-Based Programming", "Logic Programming (Prolog Overview)", "Aspect-Oriented & Metaprogramming", "Multi-Paradigm Design: Choosing the Right Paradigm", "Paradigms Lab: One Problem, Five Paradigms"]],
+[10, "Functional Programming in C++", ["Pure Functions & Side Effects", "Immutability & const-Correctness", "First-Class & Higher-Order Functions", "Lambdas, Closures & Captures in Depth", "std::function & Function Composition", "Map, Filter & Reduce with STL & Ranges", "Recursion vs Iteration in Functional Style", "Algebraic Data Types with std::variant & std::visit", "Monadic Patterns: std::optional & std::expected (C++23)", "Lazy Evaluation & Pipelines", "Functional Programming Lab"]],
+[11, "Data-Oriented Programming & Design", ["Data-Oriented Programming vs Object-Oriented Programming", "Separating Code from Data", "Immutable Data & Generic Data Structures", "Data-Oriented Design: Thinking in Data Transformations", "How Memory Layout Affects Performance", "Array of Structs (AoS) vs Struct of Arrays (SoA)", "Cache-Friendly Data Structures", "Hot / Cold Data Splitting", "Entity Component System (ECS) Architecture", "Batch Processing & Data Pipelines", "Data-Oriented Lab: Refactoring OOP Code to DOD & Measuring the Speedup"]],
+[12, "Computer Architecture for Programmers", ["CPU Architecture: Registers, ALU & Instruction Cycle", "Memory Hierarchy: Registers, Cache, RAM & Disk", "CPU Caches: Lines, Locality & Cache Misses", "Pipelining & Branch Prediction", "Out-of-Order Execution", "SIMD & Vectorization (SSE / AVX)", "Multicore CPUs, Cache Coherence & False Sharing", "Endianness, Alignment & Padding", "Architecture Lab: Measuring Cache Effects"]],
+[13, "Performance Engineering & Profiling", ["Performance Mindset: Measure, Don't Guess", "Benchmarking with Google Benchmark", "Profiling with perf, gprof & Valgrind Callgrind", "Reading Flame Graphs", "Compiler Optimizations & Optimization Flags", "Avoiding Unnecessary Copies & Allocations", "Custom Allocators & Memory Pools", "Optimizing Hot Loops", "Lock-Free Programming Basics", "Performance Lab: Optimizing a Real Program 10x"]],
+[14, "Complexity Analysis", ["Why Complexity Matters", "Big-O, Big-Θ & Big-Ω", "Analyzing Loops & Nested Loops", "Analyzing Recursive Algorithms & the Master Theorem", "Space Complexity", "Amortized Analysis", "Complexity Practice Session"]],
+[15, "Data Structures I: Linear Structures", ["Arrays & Dynamic Arrays Internals", "Singly Linked Lists", "Doubly & Circular Linked Lists", "Stacks: Implementation & Applications", "Queues, Circular Queues & Deques", "Monotonic Stack & Monotonic Queue", "Hash Tables: Hash Functions & Collisions", "Open Addressing vs Chaining", "Linear Structures Lab"]],
+[16, "Data Structures II: Trees & Heaps", ["Tree Terminology & Binary Trees", "Tree Traversals: Preorder, Inorder, Postorder & Level Order", "Binary Search Trees: Insert, Search & Delete", "Balanced Trees: AVL Trees", "Red-Black Trees", "Heaps & Heap Sort", "Priority Queues in Practice", "Tries (Prefix Trees)", "Segment Trees", "Fenwick Trees (Binary Indexed Trees)", "Disjoint Set Union (Union-Find)", "Trees Lab"]],
+[17, "Data Structures III: Graphs", ["Graph Terminology & Types", "Graph Representations: Adjacency Matrix & List", "Breadth-First Search (BFS)", "Depth-First Search (DFS)", "Connected Components & Cycle Detection", "Bipartite Graphs", "Topological Sort", "Strongly Connected Components", "Graphs Lab"]],
+[18, "Algorithms I: Searching, Sorting & Recursion", ["Linear & Binary Search", "Binary Search on the Answer", "Bubble, Selection & Insertion Sort", "Merge Sort", "Quick Sort & Quick Select", "Counting, Radix & Bucket Sort", "Recursion Deep Dive", "Backtracking: Permutations, Subsets & N-Queens", "Divide & Conquer", "Algorithms I Lab"]],
+[19, "Algorithms II: Greedy & Dynamic Programming", ["Greedy Algorithms & When They Work", "Classic Greedy Problems: Intervals, Scheduling & Huffman Coding", "Dynamic Programming: Memoization vs Tabulation", "1D DP Problems", "2D DP Problems: Grids & Paths", "Knapsack Variants", "LIS, LCS & Edit Distance", "DP on Strings", "DP on Trees", "Bitmask DP", "Digit DP & Advanced DP Techniques", "Dynamic Programming Lab"]],
+[20, "Algorithms III: Graph & String Algorithms", ["Shortest Paths: Dijkstra", "Bellman-Ford & Negative Cycles", "Floyd-Warshall", "Minimum Spanning Trees: Kruskal & Prim", "Network Flow & Max Flow Basics", "String Matching: KMP", "Z-Algorithm & Rabin-Karp Hashing", "Algorithms III Lab"]],
+[21, "Problem Solving (PS) Fundamentals", ["Problem Solving Methodology: Read, Think, Code, Test", "Reading Constraints & Choosing the Right Approach", "Two Pointers", "Sliding Window", "Prefix Sums & Difference Arrays", "Hashing Techniques for PS", "Sorting-Based Techniques", "Bit Manipulation Tricks", "Edge Cases & Debugging Wrong Answers", "PS Practice Session 1"]],
+[22, "Problem Solving: Math & Competitive Programming", ["Math for PS: GCD, LCM & Primes", "Sieve of Eratosthenes & Factorization", "Modular Arithmetic & Fast Exponentiation", "Combinatorics & Counting", "Getting Started with Codeforces", "LeetCode Patterns for Interviews", "Contest Strategy & Time Management", "Live Contest Simulation", "Upsolving & Learning from Editorials", "PS Practice Session 2"]],
+[23, "Problem Solving: Interview Preparation", ["How Technical Interviews Work", "Arrays & Strings Interview Problems", "Linked Lists & Trees Interview Problems", "Graphs & DP Interview Problems", "Communicating Your Solution in Interviews", "Mock Coding Interview 1", "Mock Coding Interview 2"]],
+[24, "Clean Code & SOLID Principles", ["What Makes Code Clean", "Meaningful Names", "Writing Good Functions", "Comments, Formatting & Code Style", "Error Handling Best Practices", "Code Smells", "Refactoring Techniques", "Single Responsibility Principle", "Open/Closed Principle", "Liskov Substitution Principle", "Interface Segregation Principle", "Dependency Inversion Principle", "DRY, KISS, YAGNI & Composition over Inheritance", "Writing Self-Documenting Code", "Code Conventions & Linters (clang-format, clang-tidy)", "Refactoring Lab: From Legacy Code to Clean Code"]],
+[25, "Design Patterns", ["Introduction to Design Patterns", "Singleton & Factory Method", "Abstract Factory & Builder", "Prototype", "Adapter & Bridge", "Decorator & Composite", "Facade & Proxy", "Strategy & Template Method", "Observer & Mediator", "Command & State", "Iterator & Visitor", "Anti-Patterns", "Design Patterns Project"]],
+[26, "Domain-Driven Design", ["Why Domain-Driven Design", "Ubiquitous Language & Bounded Contexts", "Entities, Value Objects & Aggregates", "Domain Events", "Repositories & Services", "DDD Lab: Modeling a Real Business Domain"]],
+[27, "Software Architecture & System Design", ["Software Architecture Fundamentals", "Layered Architecture", "Clean Architecture & Hexagonal Architecture", "Monolith vs Microservices", "Event-Driven Architecture & Message Queues", "APIs: REST, gRPC & GraphQL", "System Design Fundamentals", "Scalability, Load Balancing & Caching", "Database Scaling: Replication & Sharding", "CAP Theorem & Consistency Models", "UML Diagrams & the C4 Model", "System Design Case Study: URL Shortener", "System Design Case Study: Chat System"]],
+[28, "Distributed Systems Fundamentals", ["What Makes a System Distributed", "Communication: RPC, Messaging & Serialization (Protobuf)", "Consistency, Replication & Partitioning", "Consensus Algorithms: Raft & Paxos Overview", "Distributed Transactions & the Saga Pattern", "Fault Tolerance, Retries & Idempotency", "Observability: Logging, Metrics & Tracing", "Distributed Systems Case Study"]],
+[29, "Operating Systems", ["What an Operating System Does", "Kernel vs User Space & System Calls", "Processes & Process Lifecycle", "Threads & Context Switching", "CPU Scheduling Algorithms", "Inter-Process Communication (Pipes, Shared Memory, Signals)", "Synchronization: Mutexes, Semaphores & Monitors", "Classic Synchronization Problems", "Deadlocks: Detection, Prevention & Avoidance", "Memory Management: Paging & Segmentation", "Virtual Memory & Page Replacement", "File Systems & Storage", "Linux Internals for Developers", "OS Lab: Building a Mini Shell in C++", "OS Lab: Implementing a Thread-Safe Queue"]],
+[30, "Compilers & Interpreters Fundamentals", ["How Compilers Work: From Source Code to Machine Code", "Lexical Analysis (Tokenizer)", "Parsing & Abstract Syntax Trees", "Semantic Analysis & Type Checking", "Intermediate Representation & Optimization", "Code Generation & Linking", "Interpreters & Virtual Machines", "Compilers Lab: Building an Expression Interpreter"]],
+[31, "Computer Networks & Socket Programming", ["Networking Fundamentals: OSI & TCP/IP Models", "IP Addressing, Subnets & Routing Basics", "DNS, HTTP & HTTPS", "TCP vs UDP & the TCP Handshake", "Socket Programming Basics in C++", "Building a TCP Client & Server", "Building a UDP Application", "Concurrent Servers with Threads", "I/O Multiplexing: select, poll & epoll", "Building an HTTP Server from Scratch", "Project: Multi-Client Chat Application", "Network Debugging with Wireshark & tcpdump"]],
+[32, "Databases for Software Engineers", ["Relational Databases & SQL Essentials", "Joins, Subqueries & Aggregations", "Database Design & Normalization", "Indexes & Query Performance", "Transactions, ACID & Isolation Levels", "NoSQL Databases: Document, Key-Value & Graph", "Using Databases from C++ Applications", "Database Project"]],
+[33, "Reverse Engineering Fundamentals", ["Introduction to Reverse Engineering & Ethics", "x86 / x64 Assembly Basics", "Registers, Stack Frames & Calling Conventions", "Executable Formats: PE & ELF", "Static Analysis with Ghidra", "Dynamic Analysis & Debugging with GDB & x64dbg", "Reversing C++ Binaries: Classes & vtables", "Software Protection, Obfuscation & Anti-Debugging", "Binary Patching Basics", "Crackme Challenges Lab"]],
+[34, "Software Testing & Quality", ["Why Testing Matters & the Testing Pyramid", "Unit Testing with Google Test", "Test-Driven Development (TDD)", "Mocking with Google Mock", "Integration & End-to-End Testing", "Code Coverage & Static Analysis Tools", "Code Review Best Practices", "Testing Lab"]],
+[35, "Secure Coding for Software Engineers", ["Security Mindset for Developers", "OWASP Top 10 for Developers", "Memory Safety Bugs: Buffer Overflows & Use-After-Free", "Input Validation & Injection Attacks", "Authentication, Authorization & Secrets Management", "Cryptography Basics for Developers", "Secure Code Review & Static Analysis (SAST)", "Secure Coding Lab"]],
+[36, "Git, Build Systems & DevOps Basics", ["Git Fundamentals: Commits, Branches & Merging", "Branching Strategies: Git Flow & Trunk-Based", "Resolving Merge Conflicts", "GitHub Collaboration: Pull Requests & Code Review", "Build Systems: Make & CMake", "Package Management: vcpkg & Conan", "CI/CD with GitHub Actions", "Docker for Developers", "Linux Command Line for Developers"]],
+[37, "Agile, Scrum & Jira", ["Software Development Life Cycle (SDLC) Models", "Waterfall vs Agile", "The Agile Mindset & Manifesto", "Scrum Roles: Product Owner, Scrum Master & Team", "Scrum Events: Sprint Planning, Daily, Review & Retrospective", "Scrum Artifacts: Product Backlog, Sprint Backlog & Increment", "Kanban & Workflow Management", "Writing User Stories & Acceptance Criteria", "Estimation & Story Points", "Jira: Projects, Issues & Boards", "Jira: Sprints, Backlogs & Epics", "Jira Workflows, Reports & Dashboards", "Sprint Simulation Workshop"]],
+[38, "Software Engineer Skills", ["Reading & Understanding Large Codebases", "Technical Documentation & READMEs", "Writing Technical Design Documents (RFCs)", "Effective Debugging Strategies", "Estimating Tasks & Managing Your Time", "Communication with Teams & Stakeholders", "Giving & Receiving Code Review Feedback", "Working in Remote & Distributed Teams", "Open Source Contribution", "Ownership, Growth & Career Ladder (Junior to Senior)", "Breaking Down Big Tasks", "Problem Framing & Asking the Right Questions", "Mentoring & Knowledge Sharing"]],
+[39, "AI for Software Engineers", ["How LLMs Work: A Software Engineer's View", "AI Coding Assistants: GitHub Copilot, Cursor & Claude", "Prompt Engineering for Developers", "Using AI to Understand Codebases", "AI for Writing & Refactoring Code", "AI for Debugging & Root Cause Analysis", "AI for Writing Tests", "AI for Code Review & Documentation", "AI Agents & Agentic Coding Workflows", "Integrating LLM APIs into Your Applications", "Building an AI-Powered Developer Tool", "Security, Licensing & Risks of AI-Generated Code", "Building Your Personal AI Workflow", "AI for Learning New Technologies Fast", "AI for System Design & Architecture Discussions", "Spec-Driven Development with AI", "AI for Writing Commit Messages, PRs & Docs"]],
+[40, "Graduation Project", ["Graduation Project Brief & Team Formation", "Requirements & Planning in Jira", "Architecture & Design Review", "Implementation Sprint 1", "Implementation Sprint 2", "Testing, CI/CD & Deployment", "Final Presentation & Demo Day"]],
+[41, "Career Preparation", ["Building a Strong CV for Software Engineers", "GitHub Portfolio & LinkedIn Profile", "Behavioral Interviews & the STAR Method", "System Design Interview Preparation", "Mock Technical Interviews", "Job Search Strategy & Freelancing Options"]]
+].map(([n,t,l])=>({n,t,l,p:PRI.includes(n)}));
+
+const KEY='se-mod-pick-v2';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+let filter='all',q='',openAll=false,so=false;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=s=>{const e=esc(s);if(!q)return e;const qq=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(qq,'gi'),m=>'<mark>'+m+'</mark>')};
+const pad=n=>String(n).padStart(2,'0');
+const cnt=m=>m.l.filter((_,i)=>done[m.n+'-'+i]).length;
+
+function stats(){
+  const P=M.filter(m=>m.p),N=M.filter(m=>!m.p),L=a=>a.reduce((s,m)=>s+m.l.length,0);
+  const tot=L(M),dn=M.reduce((s,m)=>s+cnt(m),0);
+  document.getElementById('stats').innerHTML=[
+    [M.length,'موديول · '+tot+' درس',''],
+    [P.length,'موديول أولوية · '+L(P)+' درس','hot'],
+    [N.length,'موديول عادي · '+L(N)+' درس',''],
+    [dn,'درس مختار · من '+M.filter(m=>cnt(m)).length+' موديول','']
+  ].map(([a,b,c])=>`<div class="stat ${c}"><strong>${a}</strong><span>${b}</span></div>`).join('');
+}
+
+function card(m){
+  const ql=q.toLowerCase(),c=cnt(m);
+  const hit=q&&!m.t.toLowerCase().includes(ql)&&m.l.some(x=>x.toLowerCase().includes(ql));
+  return `<details class="${m.p?'p':''}" data-n="${m.n}" ${openAll||hit||(so&&c)?'open':''}>
+  <summary><input type="checkbox" class="mk" data-m="${m.n}" ${c===m.l.length?'checked':''} aria-label="اختار الموديول كله" onclick="event.stopPropagation()"><div class="num">${pad(m.n)}</div>
+  <div><div class="t">${hl(m.t)}</div><div class="meta"><span class="tag ${m.p?'':'n'}">${m.p?'أولوية':'عادي'}</span><span>${m.l.length} درس</span><span class="pk">${c?`· ${c}/${m.l.length} مختار`:''}</span></div></div>
+  <svg class="chev" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+  <div class="prog"><i style="width:${c/m.l.length*100}%"></i></div>
+  <ol>${m.l.map((x,i)=>{const k=m.n+'-'+i;return `<li class="${done[k]?'done':''}"><label><input type="checkbox" data-k="${k}" ${done[k]?'checked':''}><span>${hl(x)}</span></label></li>`}).join('')}</ol></details>`;
+}
+
+function render(){
+  const ql=q.toLowerCase();
+  const vis=M.filter(m=>(!so||cnt(m))&&(filter==='all'||(filter==='p')===m.p)&&(!q||m.t.toLowerCase().includes(ql)||m.l.some(x=>x.toLowerCase().includes(ql))||String(m.n)===q.trim()));
+  const P=vis.filter(m=>m.p),N=vis.filter(m=>!m.p);
+  const sec=(a,title,cls)=>a.length?`<div class="group"><span class="dot ${cls}"></span>${title}<small>${a.length} موديول · ${a.reduce((s,m)=>s+m.l.length,0)} درس</small></div><div class="grid">${a.map(card).join('')}</div>`:'';
+  document.getElementById('list').innerHTML=(sec(P,'موديولز الأولوية','')+sec(N,'موديولز عادية','n'))||'<div class="empty">مفيش نتايج للبحث ده</div>';
+  stats();
+}
+
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
+}));
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+const tog=document.getElementById('tog');
+tog.addEventListener('click',()=>{openAll=!openAll;tog.textContent=openAll?'اقفل الكل':'افتح الكل';document.querySelectorAll('#list details').forEach(d=>d.open=openAll)});
+function upCard(d){
+  const m=M.find(x=>x.n==d.dataset.n),c=cnt(m);
+  d.querySelector('.prog i').style.width=(c/m.l.length*100)+'%';
+  d.querySelector('.pk').textContent=c?'· '+c+'/'+m.l.length+' مختار':'';
+  const mk=d.querySelector('.mk');mk.checked=c===m.l.length;mk.indeterminate=c>0&&c<m.l.length;
+  d.querySelectorAll('li input').forEach(i=>{i.checked=!!done[i.dataset.k];i.closest('li').classList.toggle('done',i.checked)});
+}
+document.getElementById('list').addEventListener('change',e=>{
+  const t=e.target,d=t.closest('details');if(!d)return;
+  if(t.classList.contains('mk')){const m=M.find(x=>x.n==d.dataset.n);m.l.forEach((_,i)=>{const k=m.n+'-'+i;if(t.checked)done[k]=1;else delete done[k]})}
+  else if(t.dataset.k){if(t.checked)done[t.dataset.k]=1;else delete done[t.dataset.k]}
+  else return;
+  save();upCard(d);stats();
+});
+const toast=x=>{const e=document.getElementById('toast');e.textContent=x;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),1800)};
+const picked=()=>M.flatMap(m=>m.l.map((x,i)=>done[m.n+'-'+i]?[pad(m.n)+' '+m.t,pad(m.n)+'.'+pad(i+1),x]:null).filter(Boolean));
+document.getElementById('cp').addEventListener('click',()=>{
+  const r=picked();if(!r.length)return toast('مفيش دروس مختارة');
+  let out='',cur='';r.forEach(([mm,id,l])=>{if(mm!==cur){out+=(out?'\n':'')+'Module '+mm+'\n';cur=mm}out+='  '+id+'  '+l+'\n'});
+  const ok=()=>toast('اتنسخ '+r.length+' درس'),fb=()=>{const ta=document.createElement('textarea');ta.value=out;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();ok()};
+  navigator.clipboard?navigator.clipboard.writeText(out).then(ok,fb):fb();
+});
+document.getElementById('csv').addEventListener('click',()=>{
+  const r=picked();if(!r.length)return toast('مفيش دروس مختارة');
+  const csv='﻿Module,Lesson No,Lesson\n'+r.map(x=>x.map(v=>'"'+v.replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Software Engineering - Selected Lessons.csv';a.click();
+});
+document.getElementById('clr').addEventListener('click',()=>{if(!Object.keys(done).length)return;done={};save();render();toast('اتمسح الاختيار')});
+const soB=document.getElementById('so');
+soB.addEventListener('click',()=>{so=!so;document.body.classList.toggle('so',so);soB.textContent=so?'اعرض الكل':'المختار بس';soB.style.borderColor=so?'var(--orange)':'';render()});
+const _r=render;render=function(){_r();document.querySelectorAll('#list details').forEach(upCard)};
+render();
+}
+</script>
+</body>
+</html>
